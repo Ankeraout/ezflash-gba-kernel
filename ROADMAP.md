@@ -1,0 +1,7 @@
+- Write text to screen
+- Write an SD card driver
+- Write a FAT32 driver
+- Write a PSRAM driver
+- Boot a game from the SD card
+- Detect flashcart model
+- Support other flashcart models
