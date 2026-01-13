@@ -13,7 +13,7 @@ CFLAGS += -MMD -MP
 CFLAGS += -W -Wall -Wextra
 CFLAGS += -std=gnu99 -pedantic-errors
 CFLAGS += -O3
-CFLAGS += -Isrc
+CFLAGS += -Iinclude
 CFLAGS += -ffreestanding -fno-builtin -nostdlib
 CFLAGS += -mcpu=arm7tdmi -mtune=arm7tdmi -fomit-frame-pointer -ffast-math
 LDFLAGS += -O3 --specs=nosys.specs -mcpu=arm7tdmi -mtune=arm7tdmi -fomit-frame-pointer -ffast-math -nostartfiles

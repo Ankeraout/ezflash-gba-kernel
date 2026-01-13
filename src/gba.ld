@@ -9,7 +9,7 @@ MEMORY {
 
 SECTIONS
 {
-    .rom 0x08000000 : {
+    .rom : {
         *(.header)
         . = ALIGN(4);
         *(.text*)
@@ -18,48 +18,44 @@ SECTIONS
         . = ALIGN(4);
     } > rom = 0xff
 
-    g_sectionStart_virtualAddress_iwram = 0x03000000;
-    g_sectionStart_linearAddress_iwram = LOADADDR(.rom) + SIZEOF(.rom);
-    g_sectionStart_romAddress_iwram = g_sectionStart_linearAddress_iwram + 0x08000000;
-
-    .iwram g_sectionStart_virtualAddress_iwram : AT(g_sectionStart_linearAddress_iwram) {
+    .iwram : {
         *(.iwramText*)
         . = ALIGN(4);
         *(.iwramRodata*)
         . = ALIGN(4);
         *(.iwramData*)
         . = ALIGN(4);
-    } > iwram = 0xff
+    } > iwram AT > rom = 0xff
 
-    g_sectionStart_virtualAddress_iwramBss = ADDR(.iwram) + SIZEOF(.iwram);
-
-    .iwramBss g_sectionStart_virtualAddress_iwramBss (NOLOAD) : {
+    .iwramBss ALIGN(4) (NOLOAD) : {
         *(.iwramBss*)
         . = ALIGN(4);
-    } AT > iwram
+    } > iwram
 
-    g_sectionStart_virtualAddress_ewram = 0x02000000;
-    g_sectionStart_linearAddress_ewram = LOADADDR(.iwram) + SIZEOF(.iwram);
-    g_sectionStart_romAddress_ewram = g_sectionStart_linearAddress_ewram + 0x08000000;
-
-    .ewram g_sectionStart_virtualAddress_ewram : AT(g_sectionStart_linearAddress_ewram) {
+    .ewram : {
         *(.ewramText*)
         . = ALIGN(4);
         *(.ewramRodata*)
         . = ALIGN(4);
         *(.ewramData*)
         . = ALIGN(4);
-    } > ewram = 0xff
+        *(.data*)
+        . = ALIGN(4);
+    } > ewram AT > rom = 0xff
 
-    g_sectionStart_virtualAddress_ewramBss = ADDR(.ewram) + SIZEOF(.ewram);
-
-    .ewramBss g_sectionStart_virtualAddress_ewramBss (NOLOAD) : {
+    .ewramBss ALIGN(4) (NOLOAD) : {
         *(.ewramBss*)
         . = ALIGN(4);
         *(.bss*)
         . = ALIGN(4);
     } AT > ewram
 
+    g_sectionStart_virtualAddress_iwram = ADDR(.iwram);
+    g_sectionStart_virtualAddress_iwramBss = ADDR(.iwramBss);
+    g_sectionStart_virtualAddress_ewram = ADDR(.ewram);
+    g_sectionStart_virtualAddress_ewramBss = ADDR(.ewramBss);
+    g_sectionStart_romAddress_iwram = LOADADDR(.iwram);
+    g_sectionStart_romAddress_ewram = LOADADDR(.ewram);
     g_sectionSize_iwram = SIZEOF(.iwram);
     g_sectionSize_iwramBss = SIZEOF(.iwramBss);
     g_sectionSize_ewram = SIZEOF(.ewram);
